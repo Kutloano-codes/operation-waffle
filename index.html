@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CLASSIFIED: Operation Waffle ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top left, #ffe4e9, transparent 45%),
+      linear-gradient(135deg, #f9e7e6, #f7d6dc, #f4e4dc);
+    color: #49252e;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+}
+
+.container {
+    width: 100%;
+    max-width: 570px;
+    background: #fffaf6;
+    padding: 32px;
+    border: 1px solid #e6b9b8;
+    box-shadow: 0 15px 45px #753b4b20;
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed #d7a5a5;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #a45d68;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.stamp {
+    display: inline-block;
+    border: 2px solid #b94054;
+    color: #b94054;
+    padding: 7px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(-7deg);
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8e354b;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 45px);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.small {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #a36b72;
+}
+
+.divider {
+    border-top: 1px dashed #d9b2ae;
+    margin: 23px 0;
+}
+
+.file {
+    background: #f9eeea;
+    border-left: 4px solid #a94457;
+    padding: 17px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.file p {
+    margin: 5px 0;
+}
+
+.label {
+    color: #a94457;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+button {
+    background: #9e3e53;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    margin: 6px 3px;
+    transition: .25s;
+}
+
+button:hover {
+    background: #70283d;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+.secondary {
+    background: #f0d9d6;
+    color: #79394b;
+}
+
+.secondary:hover {
+    background: #e6c0bf;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fade .4s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(12px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.emoji {
+    font-size: 48px;
+    margin: 10px 0 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #9e5363;
+    margin-bottom: 9px;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    background: #f0dcda;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #a94457;
+    width: 0%;
+    transition: .4s;
+}
+
+.clue {
+    background: #f8eeea;
+    padding: 24px 18px;
+    border: 1px dashed #c78c8d;
+    margin: 20px 0;
+}
+
+.clue p {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.options button {
+    margin: 0;
+    background: #f3e5df;
+    color: #633442;
+    border: 1px solid #dfb9b4;
+    min-height: 65px;
+    padding: 12px;
+}
+
+.options button:hover:not(:disabled) {
+    background: #efd0ce;
+}
+
+.options button.correct {
+    background: #668a69;
+    color: white;
+}
+
+.options button.wrong {
+    background: #b94f5e;
+    color: white;
+}
+
+#feedback {
+    min-height: 55px;
+    color: #9e3e53;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.score {
+    font-family: 'Playfair Display', serif;
+    font-size: 65px;
+    color: #9e3e53;
+    margin: 20px;
+}
+
+.gift {
+    background: #f8eeea;
+    border: 1px solid #ead1cc;
+    padding: 16px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.gift strong {
+    color: #963e51;
+}
+
+.gift p {
+    margin: 5px 0 0;
+}
+
+.heart {
+    color: #b34459;
+    font-size: 28px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #9e3e53;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="content">
+
+<div class="topline">
+    <span>WAFFLE DETECTIVE AGENCY</span>
+    <span>FILE NO. 001</span>
+</div>
+
+<!-- SCREEN 1 -->
+
+<section id="welcome" class="screen active">
+
+    <div class="stamp">STRICTLY CONFIDENTIAL</div>
+
+    <div class="emoji">🕵️‍♀️</div>
+
+    <p class="small">ATTENTION: KAMOHELO</p>
+
+    <h1>Hey Waffle,<br>I have a surprise for you...</h1>
+
+    <p>
+        Unfortunately, this information is classified.
+        Access will only be granted to a very special
+        individual.
+    </p>
+
+    <div class="file">
+        <div class="label">CASE DESCRIPTION</div>
+        <p>Four suspicious items. One mystery. One very lucky girl.</p>
+
+        <div class="label">SUSPECT</div>
+        <p>Someone who thinks you're pretty special. ❤️</p>
+
+        <div class="label">DETECTIVE ASSIGNED</div>
+        <p>Kamohelo (also known as Waffle).</p>
+    </div>
+
+    <button onclick="go('question')">
+        OPEN CASE FILE →
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section id="question" class="screen">
+
+    <div class="stamp">DETECTIVE CLEARANCE REQUIRED</div>
+
+    <div class="emoji">🔎</div>
+
+    <h2>Can you guess what it is?</h2>
+
+    <p>
+        Before you enter the investigation, we need
+        to establish your confidence level.
+    </p>
+
+    <div class="divider"></div>
+
+    <button onclick="startGame('confident')">
+        I can try 😌
+    </button>
+
+    <button class="secondary" onclick="startGame('unsure')">
+        I'm not sure 🥲
+    </button>
+
+    <p class="small" style="margin-top:20px;">
+        WARNING: OVERCONFIDENCE MAY LEAD TO EMBARRASSMENT.
+    </p>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section id="game" class="screen">
+
+    <div class="stamp">EVIDENCE UNDER REVIEW</div>
+
+    <div class="progress-info">
+        <span id="round">EVIDENCE 01</span>
+        <span id="percentage">0% COMPLETE</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <h2 id="title"></h2>
+
+    <div class="file">
+        <div class="label">INVESTIGATION NOTES</div>
+        <p id="description"></p>
+    </div>
+
+    <div class="clue">
+        <div class="label">CONFIDENTIAL CLUE</div>
+        <p id="clue"></p>
+    </div>
+
+    <p>Identify the suspicious item below:</p>
+
+    <div class="options" id="options"></div>
+
+    <p id="feedback"></p>
+
+</section>
+
+
+<!-- SCREEN 4 -->
+
+<section id="results" class="screen">
+
+    <div class="stamp">INVESTIGATION COMPLETED</div>
+
+    <div class="emoji">📁</div>
+
+    <h1>Case Closed, Waffle.</h1>
+
+    <p>The evidence has been reviewed. Let's see your results.</p>
+
+    <div class="score" id="score">0/4</div>
+
+    <h2 id="rating"></h2>
+
+    <p id="message"></p>
+
+    <div class="file">
+        <div class="label">OFFICIAL REPORT</div>
+        <p id="report"></p>
+    </div>
+
+    <button onclick="go('reveal')">
+        ACCESS FINAL EVIDENCE ❤️
+    </button>
+
+</section>
+
+
+<!-- SCREEN 5 -->
+
+<section id="reveal" class="screen">
+
+    <div class="stamp">CASE FILE DECLASSIFIED</div>
+
+    <div class="emoji">💌</div>
+
+    <h1>The Truth Is Out!</h1>
+
+    <p>
+        Congratulations, Detective Waffle.
+        The investigation is officially over.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="gift">
+        <strong>EXHIBIT A — 🍬</strong>
+        <p>Wine gums. A little sweetness for someone who brings sweetness into my life.</p>
+    </div>
+
+    <div class="gift">
+        <strong>EXHIBIT B — 🍫</strong>
+        <p>PS chocolate. Because apparently one sweet surprise wasn't enough.</p>
+    </div>
+
+    <div class="gift">
+        <strong>EXHIBIT C — 🍍</strong>
+        <p>A SpongeBob toy. Who lives in a pineapple under the sea? Your new little friend, obviously.</p>
+    </div>
+
+    <div class="gift">
+        <strong>EXHIBIT D — 🌾</strong>
+        <p>An oat energy bar. Because even the main character needs a little energy to keep going.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>But here's the real surprise...</h2>
+
+    <p>
+        I didn't need a special occasion to get you
+        something. I just wanted to do something
+        thoughtful and make you smile.
+    </p>
+
+    <p>
+        You deserve little moments of happiness,
+        thoughtful gestures and all the sweetness
+        life has to offer. I got you all my faves btw. I love you sweetheart!
+    </p>
+
+    <div class="signature">
+        With love, Manando ❤️
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="small">
+        CASE STATUS: CLOSED<br>
+        DETECTIVE: KAMOHELO<br>
+        FINAL VERDICT: VERY MUCH LOVED.
+    </p>
+
+    <button onclick="restart()">REOPEN THE CASE ↻</button>
+
+</section>
+
+</div>
+</div>
+
+
+<script>
+
+const questions = [
+
+{
+    title: "The Sweet Suspect 🍬",
+    description: "An unusual name has appeared in the evidence log. Something associated with celebrations, but definitely not something you should pour into a glass.",
+    clue: "The name suggests a rather sophisticated evening, but this suspect is actually much more colourful and chewy.",
+    options: ["Wine gums", "Oat energy bar", "PS chocolate", "SpongeBob"],
+    answer: "Wine gums",
+    success: "IMPRESSIVE! You have officially earned your sweet-tooth detective badge. 🍬",
+    failure: "Not quite. I think the sugar has confused your investigative abilities. 😂"
+},
+
+{
+    title: "The Two-Letter Mystery 🍫",
+    description: "A message has been intercepted. It begins with two letters that people often use when adding an extra thought.",
+    clue: "It is what comes after the main message, except this time the message is delicious.",
+    options: ["Wine gums", "PS chocolate", "SpongeBob", "Oat energy bar"],
+    answer: "PS chocolate",
+    success: "PS: WELL DONE! You clearly know how to read between the sweet lines. 🍫",
+    failure: "Wrong answer! Even the chocolate is questioning your detective skills. 😭"
+},
+
+{
+    title: "The Pineapple Incident 🍍",
+    description: "Authorities have reported a suspicious yellow individual living in an unusual residential location.",
+    clue: "Who lives in a pineapple under the sea?",
+    options: ["Patrick", "Shrek", "SpongeBob", "A confused pineapple"],
+    answer: "SpongeBob",
+    success: "SPONGEBOB SQUAREPANTS! CASE SOLVED. YOU DID NOT COME TO PLAY. 😂",
+    failure: "HOW?! The pineapple was practically giving you the answer! 😭"
+},
+
+{
+    title: "The Energy Conspiracy 🌾",
+    description: "The final suspect has been spotted around breakfast tables, gym bags and busy schedules.",
+    clue: "A little grain, a little goodness, and a convenient way to keep your energy up when the day gets busy.",
+    options: ["Wine gums", "PS chocolate", "SpongeBob", "Oat energy bar"],
+    answer: "Oat energy bar",
+    success: "YES! FOURTH EXHIBIT IDENTIFIED. THE DETECTIVE IS DETECTING. 🌾",
+    failure: "Oh Waffle. The oats were right there waiting for you. 😂"
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answers = [];
+
+
+function go(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+
+function startGame(mood) {
+
+    current = 0;
+    score = 0;
+    answers = [];
+
+    go("game");
+
+    if (mood === "confident") {
+        console.log("Detective Waffle has confidence.");
+    } else {
+        console.log("Detective Waffle has requested assistance.");
+    }
+
+    loadQuestion();
+
+}
+
+
+function loadQuestion() {
+
+    const q = questions[current];
+
+    document.getElementById("title").innerText = q.title;
+
+    document.getElementById("description").innerText = q.description;
+
+    document.getElementById("clue").innerText = q.clue;
+
+    document.getElementById("round").innerText =
+        "EVIDENCE 0" + (current + 1);
+
+    document.getElementById("percentage").innerText =
+        Math.round((current / questions.length) * 100) + "% COMPLETE";
+
+    document.getElementById("bar").style.width =
+        (current / questions.length * 100) + "%";
+
+    document.getElementById("feedback").innerText = "";
+
+    const container = document.getElementById("options");
+
+    container.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.innerText = option;
+
+        button.onclick = () => answerQuestion(option, button);
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+function answerQuestion(choice, selectedButton) {
+
+    const q = questions[current];
+
+    const buttons = document.querySelectorAll("#options button");
+
+    buttons.forEach(button => button.disabled = true);
+
+    const correct = choice === q.answer;
+
+    if (correct) {
+
+        score++;
+
+        selectedButton.classList.add("correct");
+
+        document.getElementById("feedback").innerText = q.success;
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+
+        document.getElementById("feedback").innerText = q.failure;
+
+        buttons.forEach(button => {
+            if (button.innerText === q.answer) {
+                button.classList.add("correct");
+            }
+        });
+
+    }
+
+    answers.push({
+        selected: choice,
+        correct: correct
+    });
+
+    setTimeout(() => {
+
+        current++;
+
+        if (current < questions.length) {
+            loadQuestion();
+        } else {
+            results();
+        }
+
+    }, 1900);
+
+}
+
+
+function results() {
+
+    go("results");
+
+    document.getElementById("bar").style.width = "100%";
+
+    document.getElementById("score").innerText = score + "/4";
+
+    let rating = "";
+    let message = "";
+    let report = "";
+
+    if (score === 4) {
+
+        rating = "THE MASTER DETECTIVE 🏆";
+
+        message = "100%! Waffle, are you secretly working for the intelligence services? You caught every single clue. I'm officially impressed. ❤️";
+
+        report = "All four exhibits successfully identified. Detective Waffle is a certified genius. Handle with care.";
+
+    } else if (score === 3) {
+
+        rating = "THE ELITE INVESTIGATOR 🔎";
+
+        message = "75%! Very impressive. You were one step away from perfection. I would hire you, but your salary would be unlimited chocolate. 😂";
+
+        report = "Three out of four exhibits identified. Excellent work. One suspicious mistake detected.";
+
+    } else if (score === 2) {
+
+        rating = "THE ROOKIE DETECTIVE 📁";
+
+        message = "50%! A promising start. You have potential, but perhaps we should organise some additional training. Preferably with snacks. ❤️";
+
+        report = "Two exhibits identified. Further detective training recommended. Snack breaks compulsory.";
+
+    } else if (score === 1) {
+
+        rating = "THE CONFUSED INVESTIGATOR 😭";
+
+        message = "25%! The evidence was not evidence-ing for you today. But you showed up, and that's what counts. 😂";
+
+        report = "One exhibit identified. Detective remains under investigation.";
+
+    } else {
+
+        rating = "THE CEO OF WRONG ANSWERS 😂";
+
+        message = "ZERO?! Waffle, respectfully, I have questions. Did you even read the evidence? 😭 Regardless, you're still my favourite suspect.";
+
+        report = "No exhibits identified. Detective is adorable but requires immediate retraining.";
+
+    }
+
+    document.getElementById("rating").innerText = rating;
+
+    document.getElementById("message").innerText = message;
+
+    document.getElementById("report").innerText = report;
+
+}
+
+
+function restart() {
+
+    go("welcome");
+
+}
+
+</script>
+
+</body>
+</html>
